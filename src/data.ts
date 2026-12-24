@@ -10,10 +10,12 @@ export type Profile = {
   name: string
   shortName: string
   bio: string
-  avatar: string
-  avatarPosition: string
-  avatarSize?: string
+  /** Sem foto, o portal mostra `shortName`. */
+  avatar?: string
 }
+
+/** Foto do CARB quando o perfil ainda não tem uma própria: o rosto do logo inteiro. */
+export const CARB_AVATAR = '/avatar-carb.png'
 
 export type HashtagColor = 'blue' | 'green' | 'gold' | 'violet' | 'red' | 'gray'
 
@@ -55,12 +57,12 @@ export type DocumentItem = {
 }
 
 export const profiles: Profile[] = [
-  { handle: 'carb', name: 'Centro Acadêmico Ruy Barbosa', shortName: 'CA', bio: 'Diretorias, áreas e avisos gerais do CARB.', avatar: '/carb-og-v2.png', avatarPosition: '30% 76%' },
-  { handle: 'fdufba', name: 'Faculdade de Direito da UFBA', shortName: 'FD', bio: 'Comunicados públicos da Faculdade de Direito.', avatar: '/carb-og-v2.png', avatarPosition: '51% 76%' },
-  { handle: 'ufba', name: 'Universidade Federal da Bahia', shortName: 'UF', bio: 'Comunicações gerais e serviços públicos da UFBA.', avatar: '/carb-og-v2.png', avatarPosition: '73% 76%' },
-  { handle: 'extensoes', name: 'Extensões', shortName: 'EX', bio: 'Projetos e atividades de extensão.', avatar: '/carb-og-v2.png', avatarPosition: '95% 76%' },
-  { handle: 'pesquisa', name: 'Pesquisa', shortName: 'PQ', bio: 'Grupos e atividades de pesquisa.', avatar: '/carb-og-v2.png', avatarPosition: '73% 76%' },
-  { handle: 'vagas', name: 'Vagas', shortName: 'VG', bio: 'Estágio, emprego, concurso e monitoria.', avatar: '/carb-og-v2.png', avatarPosition: '51% 76%' },
+  { handle: 'carb', name: 'Centro Acadêmico Ruy Barbosa', shortName: 'CA', bio: 'Diretorias, áreas e avisos gerais do CARB.', avatar: CARB_AVATAR },
+  { handle: 'fdufba', name: 'Faculdade de Direito da UFBA', shortName: 'FD', bio: 'Comunicados públicos da Faculdade de Direito.' },
+  { handle: 'ufba', name: 'Universidade Federal da Bahia', shortName: 'UF', bio: 'Comunicações gerais e serviços públicos da UFBA.' },
+  { handle: 'extensoes', name: 'Extensões', shortName: 'EX', bio: 'Projetos e atividades de extensão.' },
+  { handle: 'pesquisa', name: 'Pesquisa', shortName: 'PQ', bio: 'Grupos e atividades de pesquisa.' },
+  { handle: 'vagas', name: 'Vagas', shortName: 'VG', bio: 'Estágio, emprego, concurso e monitoria.' },
 ]
 
 export const hashtags: Hashtag[] = [

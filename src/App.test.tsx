@@ -23,6 +23,13 @@ describe('interface pública', () => {
     expect(html).toContain('#Matrícula')
   })
 
+  it('mostra o rosto do CARB no perfil dele e as iniciais nos perfis sem foto', () => {
+    const html = renderToStaticMarkup(<App />)
+    expect(html).toContain('<span class="avatar" aria-hidden="true"><img src="/avatar-carb.png" alt=""/></span>')
+    expect(html).toContain('<span class="avatar" aria-hidden="true">EX</span>')
+    expect(html).not.toMatch(/class="avatar"[^>]*>(?:<img src=")?\/carb-og-v2/)
+  })
+
   it('transforma URLs no texto do aviso em links seguros', () => {
     const html = renderToStaticMarkup(<LinkedText>Veja https://example.com/edital, http://example.com; e www.example.org/aviso. javascript:alert(1) &lt;b&gt;</LinkedText>)
     expect(html).toContain('<a href="https://example.com/edital"')

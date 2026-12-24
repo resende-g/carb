@@ -16,6 +16,7 @@ Endurecimento pré-STI. Sem alteração de versão pública: a decisão de lanç
 ### Corrigido
 
 - Durante um reset de MFA de conta com mais de um fator, a remoção do primeiro fator reabria a autoridade administrativa até a remoção do último. O gatilho passou a apenas bloquear, nunca desbloquear.
+- As fotos de perfil mostravam pedaços do logo do CARB ("ACADÊ"). O perfil do CARB passa a mostrar o rosto do logo inteiro; os demais, sem foto própria, mostram as iniciais.
 - O logout administrativo deixava a sessão local ativa quando a revogação no banco falhava. Agora a sessão local é sempre encerrada e o erro de revogação é reportado depois.
 
 ## 1.0.0 — 2026-09-02
