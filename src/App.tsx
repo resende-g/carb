@@ -81,8 +81,8 @@ export function LinkedText({ children }: { children: string }) {
 
 function Avatar({ profile }: { profile: Profile }) {
   return (
-    <span className="avatar" aria-hidden="true" style={{ backgroundImage: `url(${profile.avatar})`, backgroundPosition: profile.avatarPosition, backgroundSize: profile.avatarSize }}>
-      <span>{profile.shortName}</span>
+    <span className="avatar" aria-hidden="true">
+      {profile.avatar ? <img src={profile.avatar} alt="" /> : profile.shortName}
     </span>
   )
 }

@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import type { DocumentItem, Hashtag, HashtagColor, Notice, Profile, ReactionCounts } from './data'
+import { CARB_AVATAR, type DocumentItem, type Hashtag, type HashtagColor, type Notice, type Profile, type ReactionCounts } from './data'
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim()
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
@@ -87,9 +87,7 @@ export async function loadPublicData(anonymousId: string) {
     name: profile.name,
     shortName: profile.name.slice(0, 2).toLocaleUpperCase('pt-BR'),
     bio: profile.description,
-    avatar: profileAvatars[index] || '/carb-og-v2.png',
-    avatarPosition: profileAvatars[index] ? 'center' : '30% 76%',
-    avatarSize: profileAvatars[index] ? 'cover' : undefined,
+    avatar: profileAvatars[index] || (profile.slug === 'carb' ? CARB_AVATAR : undefined),
   }))
   const hashtags: Hashtag[] = hashtagRows
   const notices: Notice[] = postRows.map((post, index) => {

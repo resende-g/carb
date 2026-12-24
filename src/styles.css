@@ -121,7 +121,8 @@ main { min-height: calc(100vh - 150px); }
 .load-more { margin: 1rem 0; }
 .card { border: 1px solid #292929; background: #0c0c0c; }
 
-.avatar { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; border: 1px solid #4a4a4a; border-radius: 50%; background-color: #fff; background-repeat: no-repeat; background-size: 560% auto; color: transparent; font-size: .72rem; font-weight: 900; }
+.avatar { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; border: 1px solid #4a4a4a; border-radius: 50%; background: #171717; color: #fff; font-size: .8rem; font-weight: 900; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
 .feed-layout { display: grid; grid-template-columns: minmax(0, 820px) minmax(240px, 280px); align-items: start; justify-content: space-between; gap: 1rem; width: 100%; padding: 1.1rem 0 4rem; }
 .feed { display: grid; min-width: 0; gap: 1rem; }
 .notice-card { padding: 1.4rem; border-radius: 1rem; scroll-margin-top: 90px; }
